@@ -12,26 +12,8 @@
 scripts:
   lint:
     - deno lint -c deno.json
-    - vr eslint-setup
-    - vr eslint
-
-  eslint-setup:
-   - deno cache --node-modules-dir
-        npm:eslint-config-airbnb-base@14.2.0
-        npm:eslint-plugin-compat@^3.3.0
-        npm:eslint-plugin-import@^2.22.1
-        npm:eslint-plugin-no-floating-promise@^1.0.2
-      && echo>/dev/null
-
-  eslint:
-    # We want to call either `eslint .` or `eslint [arg1] <arg2> ..`
-    - echo . >| .testarg && echo >> .testarg
-    - deno run -A --node-modules-dir npm:eslint $(egrep . .testarg |tail -1); echo>/dev/null
-    - rm .testarg; echo>/dev/null
-    # .testout should be empty -- else a lint failure (remove any docker runtime start/stop logs)
-    - egrep -v '^Script (started|done) on ' .testout |egrep . |sort -o .testout && echo>/dev/null
-    - test ! -s .testout  &&  echo>/dev/null
-    - rm -f .testout && echo>/dev/null
+    - npm install --no-audit --no-fund
+    - npx eslint .
 
   test:
     - rm -rf coverage && echo>/dev/null

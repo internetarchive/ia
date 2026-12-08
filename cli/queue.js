@@ -1,4 +1,4 @@
-/* eslint-disable no-console */
+
 import { readLines } from 'https://deno.land/std/io/mod.ts'
 import { Command } from 'https://esm.archive.org/gh/c4spar/cliffy@v0.25.7/command/mod.ts'
 import { DownloadQueue, MetaQueue } from '../lib/queue.js'
@@ -49,7 +49,7 @@ function queueCommands() {
       }
 
       await metadata.update()
-      // eslint-disable-next-line no-param-reassign
+
       meta.forEach((item) => item.files.forEach((file) => delete file.parent))
       if (options.jsonl) {
         meta.forEach((item) => console.log(JSON.stringify(item)))

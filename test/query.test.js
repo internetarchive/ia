@@ -1,4 +1,4 @@
-/* eslint-disable import/no-unresolved */
+
 import { beforeEach, describe, it } from 'https://deno.land/std/testing/bdd.ts'
 import { assertEquals, assertThrows } from 'https://deno.land/std@0.171.0/testing/asserts.ts'
 import * as Query from '../lib/query.js'

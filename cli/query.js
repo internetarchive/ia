@@ -1,5 +1,5 @@
-/* eslint-disable no-console */
-/* eslint-disable no-empty-pattern */
+
+
 import { Command } from 'https://esm.archive.org/gh/c4spar/cliffy@v0.25.7/command/mod.ts'
 import {
   QueryAnd,

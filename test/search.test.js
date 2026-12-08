@@ -1,4 +1,4 @@
-/* eslint-disable import/no-unresolved */
+
 import { beforeEach, describe, it } from 'https://deno.land/std/testing/bdd.ts'
 import { assertEquals, assertInstanceOf, assertThrows } from 'https://deno.land/std@0.171.0/testing/asserts.ts'
 import * as Errors from '../lib/errors.js'
@@ -8,7 +8,6 @@ import Fields from '../lib/fields.js'
 import Result from '../lib/result.js'
 
 describe('Search', () => {
-  // eslint-disable-next-line no-unused-vars
   let query
   beforeEach(() => {
     const any = new Query.QueryString('any', 'dragon')

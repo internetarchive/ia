@@ -5,11 +5,22 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-    # https://velociraptor.run/docs/github-actions/
-    - uses: jurassiscripts/setup-velociraptor@v2
+    - uses: actions/checkout@v5
+    - uses: denoland/setup-deno@v2
+      with:
+        deno-version: v2.x
+    - run: deno lint -c deno.json
     - run: |
-        # for coverage
-        sudo apt-get install -yqq lcov
+        deno test -A --coverage=coverage --ignore=node_modules --no-check \
+          --location=https://internetarchive.github.io/ia/
+    - run: deno coverage coverage
 
-        vr lint
-        vr test
+  eslint:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v5
+    - uses: actions/setup-node@v5
+      with:
+        node-version: 22
+    - run: npm install --no-audit --no-fund
+    - run: npx eslint .

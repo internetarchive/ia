@@ -1,6 +1,5 @@
-/* eslint-disable no-cond-assign */
-/* eslint-disable no-console */
-/* eslint-disable import/no-unresolved */
+
+
 import { beforeEach, describe, it } from 'https://deno.land/std/testing/bdd.ts'
 import {
   assert, assertEquals, assertInstanceOf, assertThrows,

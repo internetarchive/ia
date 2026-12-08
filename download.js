@@ -1,7 +1,7 @@
 import $ from 'https://esm.archive.org/jquery'
 import log from './util/log.js'
 
-window.$ = $ // handy for dev tools debugging
+globalThis.$ = $ // handy for dev tools debugging
 
 const FINISHED_FADE_TIME = 2500 // 2.5s
 const MAX_DOWNLOADS_IN_PARALLEL = 6
@@ -9,10 +9,10 @@ const FILE_MAX_SIZE_SINGLE_READ = 50 * 1024 // files smaller than this - read in
 
 const FILEINFO = {}
 
-// eslint-disable-next-line prefer-arrow-callback
+
 document.getElementById('download-item').addEventListener('click', async function downloader() {
   // eslint-disable-next-line no-use-before-define
-  const download = new Download(await window.showDirectoryPicker({
+  const download = new Download(await globalThis.showDirectoryPicker({
     // startIn: 'desktop',
     mode: 'readwrite',
   }))
@@ -63,7 +63,7 @@ class Download {
           const filedata = await fh.getFile()
           if (parseInt(fileobj.size, 10) === filedata.size) {
             this.done_num_files += 1
-            // eslint-disable-next-line no-continue
+
             continue
           }
         } catch (error) { log(fileobj.name, { error }) }
@@ -90,7 +90,7 @@ class Download {
         }
       }
 
-      // eslint-disable-next-line no-constant-condition
+
       while (ndownloading) {
         // eslint-disable-next-line no-promise-executor-return
         await new Promise((r) => setTimeout(r, 250)) // sleep 1/4s
@@ -153,7 +153,6 @@ class Download {
             return new ReadableStream({
               type: 'bytes',
               async start(controller) {
-                // eslint-disable-next-line no-constant-condition
                 while (true) {
                   const { done, value } = await reader.read()
                   if (done)
@@ -199,7 +198,6 @@ class Download {
           this.DIRS[dir] = await parent_dir.getDirectoryHandle(dir, { create: true })
         parent_dir = this.DIRS[dir]
       } catch (error) {
-        // eslint-disable-next-line no-console
         console.error({ error })
         throw error
       }

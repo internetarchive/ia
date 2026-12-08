@@ -1,5 +1,5 @@
-/* eslint-disable no-console */
-/* eslint-disable import/no-unresolved */
+
+
 import { beforeEach, describe, it } from 'https://deno.land/std/testing/bdd.ts'
 import {
   assert, assertEquals, assertExists, assertInstanceOf, assertThrows,
@@ -51,7 +51,7 @@ describe('Result', () => {
             const reader = stream.getReader()
             let chunk
             let size = 0
-            // eslint-disable-next-line no-cond-assign
+
             while (!(chunk = await reader.read()).done) {
               console.log('chunk size:', chunk.value.byteLength)
               size += chunk.value.byteLength
