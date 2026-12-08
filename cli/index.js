@@ -1,5 +1,5 @@
 /* eslint-disable no-empty-pattern */
-import { Command, EnumType } from 'https://deno.land/x/cliffy@v0.25.7/command/mod.ts'
+import { Command, EnumType } from 'https://esm.archive.org/gh/c4spar/cliffy@v0.25.7/command/mod.ts'
 import queryCommands from './query.js'
 import searchCommands from './search.js'
 import queueCommands from './queue.js'

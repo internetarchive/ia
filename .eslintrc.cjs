@@ -28,7 +28,6 @@ module.exports = {
     // we use deno and `import from 'https://..' is fine
     'import/no-unresolved': [2, {
       ignore: [
-        '^https://deno.land/x/',
         '^https://deno.land/std/fs/mod.ts$',
         '^https://deno.land/std/http/cookie.ts$',
         '^https://deno.land/std/http/file_server.ts$',

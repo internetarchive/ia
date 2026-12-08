@@ -1,7 +1,7 @@
 /* eslint-disable no-param-reassign */
 /* eslint-disable no-console */
 import { readLines } from 'https://deno.land/std/io/mod.ts'
-import { Command } from 'https://deno.land/x/cliffy@v0.25.7/command/mod.ts'
+import { Command } from 'https://esm.archive.org/gh/c4spar/cliffy@v0.25.7/command/mod.ts'
 import FieldTable from '../lib/fields.js'
 import { QueryRaw } from '../lib/query.js'
 import Search from '../lib/search.js'
