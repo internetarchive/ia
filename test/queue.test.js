@@ -9,6 +9,8 @@ import * as Errors from '../lib/errors.js'
 import File from '../lib/file.js'
 import Result from '../lib/result.js'
 
+const JPG = 'twitter-894946694244204545/894946694244204545.jpg'
+
 describe('Queue', () => {
   let results
   beforeEach(() => {
@@ -76,7 +78,7 @@ describe('Queue', () => {
       await queue.download({
         'twitter-894946694244204545/894946694244204545.jpg': -5,
       })
-      assertThrows(() => { throw queue.downloadErrorMap.get('894946694244204545.jpg') }, Errors.ResumeError)
+      assertThrows(() => { throw queue.downloadErrorMap.get(JPG) }, Errors.ResumeError)
     })
     it('Bad Resume', async () => {
       const queue = new Queue.DownloadQueue(10, 7, (file, stream) => {
@@ -86,7 +88,7 @@ describe('Queue', () => {
       await queue.download({
         'twitter-894946694244204545/894946694244204545.jpg': 500000000000,
       })
-      assertThrows(() => { throw queue.downloadErrorMap.get('894946694244204545.jpg') }, Errors.ResumeError)
+      assertThrows(() => { throw queue.downloadErrorMap.get(JPG) }, Errors.ResumeError)
     })
     it('Bad Numbers', () => {
       assertThrows(() => new Queue.DownloadQueue(-1, -1))
@@ -94,47 +96,23 @@ describe('Queue', () => {
     it('Bad Callback', () => {
       assertThrows(() => new Queue.DownloadQueue(1, 1, 'not a func', ...[]))
     })
+    // NOTE: only verify original files -- derivative/metadata files (eg: _files.xml, _meta.sqlite)
+    // can lack a `size` or change after the md5 was recorded
+    const verify = async (file, stream, md5) => {
+      assertInstanceOf(file, File)
+      let size = 0
+      for await (const chunk of stream) size += chunk.byteLength
+      assertEquals(size, Number(file.size))
+      assertEquals(await md5, true)
+    }
     it('Small Verification', async () => {
-      const queue = new Queue.DownloadQueue(10, 5, async (file, stream, md5) => {
-        assertInstanceOf(file, File)
-        const reader = stream.getReader()
-        let result
-        let size = 0
-        while (!(result = await reader.read()).done) {
-          console.log('chunk size:', result.value.byteLength)
-          size += result.value.byteLength
-        }
-        const final = await md5
-        console.log('md5: ', final)
-        assert(typeof final === 'boolean')
-        assertEquals(size, Number(file.size))
-        return final
-      }, ...results)
-      await queue.download()
+      const queue = new Queue.DownloadQueue(10, 5, verify, ...results)
+      await queue.download({}, (file) => file.format === 'JPEG')
       assertEquals(queue.downloadErrorMap.size, 0)
     })
     it('Large Verification', async () => {
-      const queue = new Queue.DownloadQueue(10, 5, async (file, stream, md5) => {
-        assertInstanceOf(file, File)
-        const reader = stream.getReader()
-        let result
-        let size = 0
-        while (!(result = await reader.read()).done) {
-          console.log('chunk size:', result.value.byteLength)
-          size += result.value.byteLength
-        }
-        const final = await md5
-        console.log('md5: ', final)
-        assert(typeof final === 'boolean')
-        assertEquals(size, Number(file.size))
-        return final
-      }, new Result('night_of_the_living_dead'))
-      await queue.download({}, (file) => {
-        if (file.format === 'Ogg Video') {
-          return true
-        }
-        return false
-      })
+      const queue = new Queue.DownloadQueue(10, 5, verify, ...results)
+      await queue.download({}, (file) => file.format === 'MPEG4')
       assertEquals(queue.downloadErrorMap.size, 0)
     })
   })
