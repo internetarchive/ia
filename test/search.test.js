@@ -95,22 +95,22 @@ describe('Search', () => {
       let calls = 0
       const delays = []
 
-      globalThis.fetch = async () => {
+      globalThis.fetch = () => {
         const spec = responses[Math.min(calls, responses.length - 1)]
         calls += 1
         if (spec.error) {
-          throw spec.error
+          return Promise.reject(spec.error)
         }
-        return {
+        return Promise.resolve({
           ok: spec.status >= 200 && spec.status < 300,
           status: spec.status,
           headers: new Headers(spec.headers || {}),
-          body: spec.noBody ? undefined : { cancel: async () => {} },
-          json: async () => spec.body || {
+          body: spec.noBody ? undefined : { cancel: () => Promise.resolve() },
+          json: () => Promise.resolve(spec.body || {
             responseHeader: { status: 0 },
             response: { numFound: 1, docs: [{ identifier: 'ok-item' }] },
-          },
-        }
+          }),
+        })
       }
       globalThis.setTimeout = (cb, ms) => {
         delays.push(ms)
